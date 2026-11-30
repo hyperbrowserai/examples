@@ -29,16 +29,16 @@ async function scrapeA16zPortfolio() {
   const agent = new HyperAgent({
     llm: { provider: "anthropic", model: "claude-sonnet-4-0" },
     // llm: { provider: "gemini", model: "gemini-3-pro" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("💼 a16z Portfolio Tracker\n");

@@ -108,16 +108,16 @@ async function analyzeSEO(url: string): Promise<SEOReport> {
       provider: "openai",
       model: "gpt-4o",
     },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   let sessionId: string | null = null;

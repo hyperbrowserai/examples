@@ -42,6 +42,15 @@ app.get("/api/craigslist/search", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -77,7 +86,8 @@ app.get("/api/craigslist/housing", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    browserProvider: "Hyperbrowser",
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
         useUltraStealth: true,
@@ -122,6 +132,15 @@ app.get("/api/craigslist/jobs", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -155,6 +174,15 @@ app.get("/api/craigslist/free", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {

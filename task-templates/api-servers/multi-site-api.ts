@@ -81,6 +81,15 @@ app.get("/api/imdb/top250", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -107,6 +116,15 @@ app.get("/api/imdb/movie/:id", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o-mini" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -139,6 +157,15 @@ app.get("/api/imdb/search", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o-mini" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -169,7 +196,8 @@ app.get("/api/weather/:location", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    browserProvider: "Hyperbrowser",
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
         useUltraStealth: true,
@@ -213,6 +241,15 @@ app.get(
 
     const agent = new HyperAgent({
       llm: { provider: "openai", model: "gpt-4o-mini" },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useUltraStealth: true,
+          useProxy: true,
+          adblock: true,
+        },
+      },
     });
 
     try {
@@ -256,6 +293,15 @@ app.get(
 
     const agent = new HyperAgent({
       llm: { provider: "openai", model: "gpt-4o-mini" },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useUltraStealth: true,
+          useProxy: true,
+          adblock: true,
+        },
+      },
     });
 
     try {
@@ -309,6 +355,15 @@ app.get(
 
     const agent = new HyperAgent({
       llm: { provider: "openai", model: "gpt-4o-mini" },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useUltraStealth: true,
+          useProxy: true,
+          adblock: true,
+        },
+      },
     });
 
     try {

@@ -52,6 +52,15 @@ app.get("/api/wiki/summary/:title", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -84,7 +93,8 @@ app.get("/api/wiki/infobox/:title", async (req: Request, res: Response) => {
     llm: { provider: "openai", model: "gpt-4o" },
     // llm: { provider: "anthropic", model: "claude-sonnet-4-0" },
 
-    browserProvider: "Hyperbrowser",
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
         useUltraStealth: true,
@@ -128,6 +138,15 @@ app.get("/api/wiki/search", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o-mini" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -162,6 +181,15 @@ app.get("/api/wiki/random", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -188,6 +216,15 @@ app.get("/api/wiki/today", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+      },
+    },
   });
 
   try {

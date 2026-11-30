@@ -67,16 +67,16 @@ interface EarningsCalendar {
 async function getEarningsCalendar(date?: string): Promise<EarningsCalendar> {
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   const targetDate = date || new Date().toISOString().split("T")[0];
@@ -197,16 +197,16 @@ async function getEarningsDetails(
 ): Promise<z.infer<typeof EarningsDetailsSchema>> {
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`📊 Getting earnings details for: ${symbol.toUpperCase()}\n`);
@@ -299,16 +299,16 @@ async function getEarningsDetails(
 async function getWeeklyEarnings(): Promise<Map<string, EarningsCalendar>> {
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   const weeklyData = new Map<string, EarningsCalendar>();

@@ -119,16 +119,16 @@ async function tiktokShopRecommender(criteria: ShoppingCriteria) {
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
     // default provider is openai
-    // browserProvider: "Hyperbrowser",
-    // uncomment to run with hyperbrowser provider
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`\n📱 Searching TikTok Shop for: "${criteria.category}"...\n`);

@@ -88,18 +88,16 @@ async function searchListings(
 ): Promise<z.infer<typeof PropertyListingSchema>> {
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run wth hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`🏠 Searching Zillow listings in: ${params.location}\n`);
@@ -207,16 +205,16 @@ async function getPropertyDetails(
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
 
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useUltraStealth: true,
+        useProxy: true,
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`🏠 Getting property details...\n`);

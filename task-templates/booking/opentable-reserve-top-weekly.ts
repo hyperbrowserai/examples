@@ -26,16 +26,16 @@ async function scheduleOpenTable(): Promise<string> {
         provider: "anthropic",
         model: "claude-sonnet-4-0",
       },
-      // uncomment to run with hyperbrowser provider
-      // browserProvider: "Hyperbrowser",
-      // hyperbrowserConfig: {
-      //   sessionConfig: {
-      //     useUltraStealth: true,
-      //     useProxy: true,
-      //     adblock: true,
-      //     ...videoSessionConfig,
-      //   },
-      // },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useUltraStealth: true,
+          useProxy: true,
+          adblock: true,
+          // ...videoSessionConfig,
+        },
+      },
     });
 
     // Get the page instance
