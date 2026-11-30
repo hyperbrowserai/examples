@@ -242,7 +242,16 @@ Copy a skill into your agent's skills directory (for example `~/.claude/skills/`
 
 Ready-to-run [HyperAgent](https://github.com/hyperbrowserai/HyperAgent) scripts in [`task-templates/`](task-templates/). Each file is a focused automation with a Zod schema. Copy one, set `HYPERBROWSER_API_KEY`, and execute it.
 
-Templates run in a Hyperbrowser cloud session by default, with the stealth, proxy, and captcha options each template sets in `hyperbrowserConfig`. To run one in your local Chrome instead, set `USE_LOCAL_BROWSER=true`; HyperAgent then ignores `hyperbrowserConfig` and launches Chrome through Playwright. Session video recording stays opt-in: uncomment `...videoSessionConfig` and the `utils/video-recording` import in the template.
+Templates run in a Hyperbrowser cloud session by default, with settings that work on every plan, including Free: basic stealth (`useStealth`) and ad blocking. Features that need a paid or Enterprise plan are off unless you turn them on with environment variables:
+
+| Variable | Session option | Plan |
+| --- | --- | --- |
+| `HYPERBROWSER_USE_PROXY=true` | `useProxy` (residential proxies, billed per GB) | Paid |
+| `HYPERBROWSER_SOLVE_CAPTCHAS=true` | `solveCaptchas` | Paid |
+| `HYPERBROWSER_ULTRA_STEALTH=true` | `useUltraStealth` | Enterprise |
+| `USE_LOCAL_BROWSER=true` | Runs your local Chrome instead of a Hyperbrowser session | Any (no Hyperbrowser key needed) |
+
+With `USE_LOCAL_BROWSER=true`, HyperAgent ignores `hyperbrowserConfig` and launches Chrome through Playwright. Session video recording stays opt-in: uncomment `...videoSessionConfig` and the `utils/video-recording` import in the template.
 
 | Category | Templates |
 | --- | --- |
