@@ -197,7 +197,7 @@ async function classifyWithGroq(domText: string, ui: unknown): Promise<Classifie
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const requestBody = {
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         temperature: 0.2,
         messages: [
           { role: 'system', content: 'Return only verifiable findings. If unsure, return none.' },
