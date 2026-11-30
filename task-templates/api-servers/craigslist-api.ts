@@ -42,6 +42,17 @@ app.get("/api/craigslist/search", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -77,11 +88,14 @@ app.get("/api/craigslist/housing", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    browserProvider: "Hyperbrowser",
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         ...videoSessionConfig,
       },
@@ -122,6 +136,17 @@ app.get("/api/craigslist/jobs", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -155,6 +180,17 @@ app.get("/api/craigslist/free", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+      },
+    },
   });
 
   try {

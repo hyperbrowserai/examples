@@ -81,6 +81,17 @@ app.get("/api/imdb/top250", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -107,6 +118,17 @@ app.get("/api/imdb/movie/:id", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o-mini" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -139,6 +161,17 @@ app.get("/api/imdb/search", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o-mini" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+      },
+    },
   });
 
   try {
@@ -169,11 +202,14 @@ app.get("/api/weather/:location", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-4o" },
-    browserProvider: "Hyperbrowser",
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         ...videoSessionConfig,
       },
@@ -213,6 +249,17 @@ app.get(
 
     const agent = new HyperAgent({
       llm: { provider: "openai", model: "gpt-4o-mini" },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useStealth: true,
+          useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+          useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+          solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+          adblock: true,
+        },
+      },
     });
 
     try {
@@ -256,6 +303,17 @@ app.get(
 
     const agent = new HyperAgent({
       llm: { provider: "openai", model: "gpt-4o-mini" },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useStealth: true,
+          useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+          useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+          solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+          adblock: true,
+        },
+      },
     });
 
     try {
@@ -309,6 +367,17 @@ app.get(
 
     const agent = new HyperAgent({
       llm: { provider: "openai", model: "gpt-4o-mini" },
+      browserProvider:
+        process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+      hyperbrowserConfig: {
+        sessionConfig: {
+          useStealth: true,
+          useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+          useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+          solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+          adblock: true,
+        },
+      },
     });
 
     try {

@@ -194,18 +194,19 @@ async function compareHotels(params: SearchParams): Promise<ComparisonResult> {
     localConfig: {
       args: ["--window-size=1920,1080"],
     },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     solveCaptchas: true,
-    //     enableWindowManager: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        enableWindowManager: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`🏨 Comparing hotels in: ${params.destination}`);
