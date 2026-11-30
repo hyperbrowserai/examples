@@ -14,7 +14,7 @@
     "dark-pattern-finder": "ts-node dark-pattern-finder.ts"
   },
   "dependencies": {
-    "@hyperbrowser/sdk": "^0.1.0",
+    "@hyperbrowser/sdk": "1.5.7",
     "axios": "^1.7.7",
     "chalk": "^5.6.0",
     "commander": "^12.1.0",

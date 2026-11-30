@@ -61,7 +61,7 @@ async function analyzeUrl(url: string): Promise<ScanResult> {
 
   let session;
   try {
-    session = await hyperbrowserClient.createSession();
+    session = await hyperbrowserClient.sessions.create();
   } catch (e: any) {
     const details = formatSdkError(e);
     throw new Error(`Hyperbrowser createSession failed${details}`);
@@ -139,7 +139,7 @@ async function analyzeUrl(url: string): Promise<ScanResult> {
   } finally {
 
     try {
-      await hyperbrowserClient.stopSession(session.id);
+      await hyperbrowserClient.sessions.stop(session.id);
     } catch {}
   }
 }
@@ -296,7 +296,7 @@ async function waitForWsEndpoint(client: any, sessionId: string, timeoutMs: numb
   while (Date.now() - startedAt < timeoutMs) {
     let info;
     try {
-      info = await client.getSession(sessionId);
+      info = await client.sessions.get(sessionId);
     } catch (e: any) {
       const details = formatSdkError(e);
       throw new Error(`Hyperbrowser getSession failed${details}`);
