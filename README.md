@@ -251,7 +251,7 @@ Templates run in a Hyperbrowser cloud session by default, with settings that wor
 | `HYPERBROWSER_ULTRA_STEALTH=true` | `useUltraStealth` | Enterprise |
 | `USE_LOCAL_BROWSER=true` | Runs your local Chrome instead of a Hyperbrowser session | Any (no Hyperbrowser key needed) |
 
-With `USE_LOCAL_BROWSER=true`, HyperAgent ignores `hyperbrowserConfig` and launches Chrome through Playwright. Session video recording stays opt-in: uncomment `...videoSessionConfig` and the `utils/video-recording` import in the template.
+Sites behind bot walls such as Cloudflare (Indeed, for example) may block the default session; on a paid plan, `HYPERBROWSER_USE_PROXY=true` is usually the first thing to try. With `USE_LOCAL_BROWSER=true`, HyperAgent ignores `hyperbrowserConfig` and launches Chrome through Playwright. Session video recording stays opt-in: uncomment `...videoSessionConfig` and the `utils/video-recording` import in the template.
 
 | Category | Templates |
 | --- | --- |
