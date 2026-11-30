@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "click>=8.1.8",
-    "hyperbrowser>=0.30.0",
+    "hyperbrowser==1.15.7",
     "openai>=1.65.2",
     "pydantic>=2.10.6",
     "pydantic-settings>=2.8.1",

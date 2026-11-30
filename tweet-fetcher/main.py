@@ -42,6 +42,7 @@ async def create_session_params(
         use_proxy=True,
         adblock=True,
         annoyances=True,
+        trackers=True,
         accept_cookies=True,
         proxy_server=settings.PROXY_SERVER_URL,
         proxy_server_username=settings.PROXY_SERVER_USERNAME,
