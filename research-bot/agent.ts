@@ -56,7 +56,7 @@ async function browse(url: string): Promise<string> {
   const result = await hb.scrape.startAndWait({
     url: url,
   });
-  return result.data?.text || '';
+  return result.data?.markdown || '';
 }
 
 async function analyzeContent(id: string, url: string, prevText: string | null, currText: string): Promise<string> {
