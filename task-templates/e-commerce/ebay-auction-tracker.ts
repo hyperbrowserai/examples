@@ -159,6 +159,12 @@ async function searchAuctions(
       AuctionSchema
     );
 
+    if (!result?.auctions) {
+      throw new Error(
+        "Could not extract auctions from eBay (the page may be blocked or empty)"
+      );
+    }
+
     // Display results
     console.log("=".repeat(60));
     console.log("AUCTION SEARCH RESULTS");
@@ -242,6 +248,12 @@ async function getAuctionDetails(
       "Extract auction title, current bid, buy it now price, bid count, time remaining, starting bid, bid history (bidder, amount, time), seller name, seller rating, condition, description, shipping cost, item location, and return policy",
       AuctionDetailSchema
     );
+
+    if (!details) {
+      throw new Error(
+        "Could not extract auction details from eBay (the page may be blocked or empty)"
+      );
+    }
 
     // Display details
     console.log("=".repeat(60));
@@ -345,6 +357,12 @@ async function checkTrackedAuctions(): Promise<AuctionAlert[]> {
         "Extract current bid amount, bid count, time remaining, and whether auction has ended",
         CurrentBidSchema
       );
+
+      if (!status) {
+        throw new Error(
+          `Could not extract the current bid for ${auction.url} (the page may be blocked or empty)`
+        );
+      }
 
       const currentBid = parsePrice(status.currentBid);
       const previousBid =

@@ -60,24 +60,35 @@ def get_youtube_transcript(page: Page, url: str):
             return None
         transcript_show_more_selector.click()
 
+        # YouTube serves either the legacy transcript renderer or the newer
+        # transcript-segment-view-model layout, so accept both.
         transcript_display_selector = page.wait_for_selector(
-            "ytd-transcript-segment-list-renderer", state="visible"
+            "ytd-transcript-segment-list-renderer, transcript-segment-view-model",
+            state="visible",
         )
         if transcript_display_selector is None:
             return None
 
         transcript_segments: list[dict] = transcript_display_selector.evaluate(
-            """()=>(
-                    [...document
-                        .querySelector("ytd-transcript-segment-list-renderer")
-                        .querySelector("div#segments-container")
-                        .querySelectorAll("ytd-transcript-segment-renderer")
-                    ].map(e=>({
-                        timestamp: e.querySelector("div.segment-timestamp").innerText,
-                        text: e.querySelector("yt-formatted-string").innerText
-                        })
-                    )
-                )"""
+            """()=>{
+                    const legacy = document.querySelector("ytd-transcript-segment-list-renderer");
+                    if (legacy) {
+                        return [...legacy
+                            .querySelector("div#segments-container")
+                            .querySelectorAll("ytd-transcript-segment-renderer")
+                        ].map(e=>({
+                            timestamp: e.querySelector("div.segment-timestamp").innerText,
+                            text: e.querySelector("yt-formatted-string").innerText
+                            })
+                        );
+                    }
+                    return [...document.querySelectorAll("transcript-segment-view-model")]
+                        .map(e=>({
+                            timestamp: e.querySelector(".ytwTranscriptSegmentViewModelTimestamp").innerText,
+                            text: e.querySelector("span.ytAttributedStringHost").innerText
+                            })
+                        );
+                }"""
         )
 
         # Return the raw transcript data as JSON

@@ -10,9 +10,11 @@ export interface LLMOptions {
 
 export class LLMService {
   private openai: OpenAI;
+  private options: LLMOptions;
 
   constructor(apiKey: string, options: LLMOptions = {}) {
     this.openai = new OpenAI({ apiKey });
+    this.options = options;
   }
 
   async processCrawlData(
@@ -21,6 +23,8 @@ export class LLMService {
     options: LLMOptions = {}
   ): Promise<string> {
     console.log(chalk.blue('🤖 Processing data with LLM...'));
+
+    options = { ...this.options, ...options };
 
     try {
       const model = options.model || 'gpt-4o-mini';

@@ -45,7 +45,7 @@ async function runBasicAnalysis(client: any, url: string) {
   
   // 3. Start scrape job and wait for completion
   const result = await client.scrape.startAndWait({ url });
-  const content = result.markdown || result.content || '';
+  const content = result.data?.markdown || '';
   
   // 4. Analyze content for different resource types
   const analysis = analyzeContent(content);
@@ -84,7 +84,7 @@ async function runAdvancedAnalysis(client: any, url: string) {
     
     console.log(chalk.green('\n🤖 AI Analysis Results:'));
     console.log(chalk.white('─'.repeat(50)));
-    console.log(result.result);
+    console.log(result.data?.finalResult);
     console.log(chalk.white('─'.repeat(50)));
     
   } catch (error: any) {
