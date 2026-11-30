@@ -61,7 +61,7 @@ async function analyzeUrl(url: string): Promise<ScanResult> {
 
   let session;
   try {
-    session = await hyperbrowserClient.createSession();
+    session = await hyperbrowserClient.sessions.create();
   } catch (e: any) {
     const details = formatSdkError(e);
     throw new Error(`Hyperbrowser createSession failed${details}`);
@@ -139,7 +139,7 @@ async function analyzeUrl(url: string): Promise<ScanResult> {
   } finally {
 
     try {
-      await hyperbrowserClient.stopSession(session.id);
+      await hyperbrowserClient.sessions.stop(session.id);
     } catch {}
   }
 }
@@ -197,7 +197,7 @@ async function classifyWithGroq(domText: string, ui: unknown): Promise<Classifie
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const requestBody = {
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         temperature: 0.2,
         messages: [
           { role: 'system', content: 'Return only verifiable findings. If unsure, return none.' },
@@ -296,7 +296,7 @@ async function waitForWsEndpoint(client: any, sessionId: string, timeoutMs: numb
   while (Date.now() - startedAt < timeoutMs) {
     let info;
     try {
-      info = await client.getSession(sessionId);
+      info = await client.sessions.get(sessionId);
     } catch (e: any) {
       const details = formatSdkError(e);
       throw new Error(`Hyperbrowser getSession failed${details}`);

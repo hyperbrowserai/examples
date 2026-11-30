@@ -19,7 +19,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@hyperbrowser/sdk": "^0.57.0",
+    "@hyperbrowser/sdk": "1.5.7",
     "openai": "^4.0.0",
     "typescript": "^5.9.2"
   },

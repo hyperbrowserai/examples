@@ -80,7 +80,8 @@ class HyperTrain {
         return null;
       }
 
-      const title = response.data.metadata?.title?.[0] || response.data.metadata?.title || new URL(url).hostname;
+      const rawTitle = response.data.metadata?.title;
+      const title = (Array.isArray(rawTitle) ? rawTitle[0] : rawTitle) || new URL(url).hostname;
       const content = response.data.markdown || response.data.html || '';
 
       console.log(`✅ Scraped ${url} (${content.length} chars)`);
@@ -153,12 +154,11 @@ class HyperTrain {
     for (const chunk of chunks) {
       try {
         const response = await this.openai.chat.completions.create({
-          model: 'gpt-3.5-turbo',
+          model: 'gpt-6-luna',
           messages: [{
             role: 'user',
             content: `Generate ${this.config.qa} question-answer pair(s) from this text:\n\n${chunk.text}\n\nFormat: Q: [question]\nA: [answer]`
           }],
-          temperature: 0.7,
         });
 
         const content = response.choices[0]?.message?.content || '';
