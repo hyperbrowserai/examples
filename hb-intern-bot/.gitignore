@@ -57,7 +57,7 @@ pids/
 coverage/
 
 # Output directories
-out/
+/out/
 
 # Temporary files
 tmp/

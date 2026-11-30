@@ -243,9 +243,9 @@ process.on('unhandledRejection', (reason, promise) => {
   process.exit(1);
 });
 
-if (require.main === module) {
-  main().catch(error => {
-    console.error('Fatal error:', error);
-    process.exit(1);
-  });
-}
+// Run unconditionally: bin/hb-intern loads this file with require(), so
+// require.main is the bin script rather than this module.
+main().catch(error => {
+  console.error('Fatal error:', error);
+  process.exit(1);
+});
