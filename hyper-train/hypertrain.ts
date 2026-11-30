@@ -154,12 +154,11 @@ class HyperTrain {
     for (const chunk of chunks) {
       try {
         const response = await this.openai.chat.completions.create({
-          model: 'gpt-4o-mini',
+          model: 'gpt-6-luna',
           messages: [{
             role: 'user',
             content: `Generate ${this.config.qa} question-answer pair(s) from this text:\n\n${chunk.text}\n\nFormat: Q: [question]\nA: [answer]`
           }],
-          temperature: 0.7,
         });
 
         const content = response.choices[0]?.message?.content || '';
