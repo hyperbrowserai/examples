@@ -1,6 +1,5 @@
 import "dotenv/config";
 import HyperAgent from "@hyperbrowser/agent";
-import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 import * as readline from "readline";
 
@@ -32,13 +31,12 @@ async function main() {
 
   console.log("\n===== Running Leads-Finder Agent =====");
 
-  const llm = new ChatOpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-    model: "gpt-4o",
-  });
-
   const agent = new HyperAgent({
-    llm: llm,
+    llm: {
+      provider: "openai",
+      apiKey: process.env.OPENAI_API_KEY,
+      model: "gpt-4o",
+    },
   });
 
   // Get user input for area and business type
