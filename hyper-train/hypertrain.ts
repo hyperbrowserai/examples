@@ -80,7 +80,8 @@ class HyperTrain {
         return null;
       }
 
-      const title = response.data.metadata?.title?.[0] || response.data.metadata?.title || new URL(url).hostname;
+      const rawTitle = response.data.metadata?.title;
+      const title = (Array.isArray(rawTitle) ? rawTitle[0] : rawTitle) || new URL(url).hostname;
       const content = response.data.markdown || response.data.html || '';
 
       console.log(`✅ Scraped ${url} (${content.length} chars)`);
