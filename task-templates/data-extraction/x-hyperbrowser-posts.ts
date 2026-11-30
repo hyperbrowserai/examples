@@ -21,9 +21,9 @@ const XPageSchema = z.object({
     z.object({
       author: z.string().describe("Username or display name"),
       content: z.string().describe("Tweet text content"),
-      timestamp: z.string().optional().describe("Relative or absolute time"),
-      likes: z.string().optional().describe("Like count"),
-      retweets: z.string().optional().describe("Retweet count"),
+      timestamp: z.string().nullable().describe("Relative or absolute time"),
+      likes: z.string().nullable().describe("Like count"),
+      retweets: z.string().nullable().describe("Retweet count"),
     })
   ),
 });
