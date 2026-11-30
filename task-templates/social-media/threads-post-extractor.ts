@@ -104,7 +104,8 @@ async function extractThreadsProfile(
     console.log("  👤 Extracting profile...");
     const profile = await page.extract(
       "Extract profile information: username, display name, bio, verification status, follower count, and profile picture URL",
-      ThreadsProfileSchema
+      ThreadsProfileSchema,
+      { maxSteps: 4 }
     );
 
     // Scroll to load more posts
@@ -118,7 +119,8 @@ async function extractThreadsProfile(
     console.log("  📝 Extracting posts...");
     const postsData = await page.extract(
       "Extract posts/threads with content text, timestamp, like count, reply count, repost count, whether it has media (image/video), media type, whether it's a repost, and original author if reposted",
-      ThreadsPostsSchema
+      ThreadsPostsSchema,
+      { maxSteps: 4 }
     );
 
     // Calculate stats
