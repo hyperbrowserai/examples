@@ -3,5 +3,5 @@ playwright>=1.38.0
 python-dotenv>=1.0.0
 jupyter>=1.0.0
 notebook>=7.0.0
-hyperbrowser>=0.1.0
+hyperbrowser==1.15.7
 ipywidgets>=8.0.0 
