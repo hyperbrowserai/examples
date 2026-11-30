@@ -103,8 +103,10 @@ async function extractInfobox(url: string): Promise<TableExtractionResult> {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -177,8 +179,10 @@ async function extractDataTable(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -248,8 +252,10 @@ async function extractRankedTable(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -317,8 +323,10 @@ async function extractComparisonTable(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -413,8 +421,10 @@ async function extractAllTables(url: string): Promise<TableExtractionResult> {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -495,8 +505,10 @@ async function extractSortedTable(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },

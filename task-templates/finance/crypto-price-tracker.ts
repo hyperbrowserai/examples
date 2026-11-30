@@ -90,8 +90,10 @@ async function getCryptoPrice(coinId: string): Promise<CryptoData> {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -167,8 +169,10 @@ async function getTopCryptos(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -248,8 +252,10 @@ async function getTrendingCryptos(): Promise<z.infer<typeof TrendingSchema>> {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -335,8 +341,10 @@ async function compareCryptos(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },

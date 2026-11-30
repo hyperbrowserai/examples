@@ -71,8 +71,10 @@ async function getEarningsCalendar(date?: string): Promise<EarningsCalendar> {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -201,8 +203,10 @@ async function getEarningsDetails(
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },
@@ -303,8 +307,10 @@ async function getWeeklyEarnings(): Promise<Map<string, EarningsCalendar>> {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         // ...videoSessionConfig,
       },

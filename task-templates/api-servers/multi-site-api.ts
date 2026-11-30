@@ -85,8 +85,10 @@ app.get("/api/imdb/top250", async (req: Request, res: Response) => {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
       },
     },
@@ -120,8 +122,10 @@ app.get("/api/imdb/movie/:id", async (req: Request, res: Response) => {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
       },
     },
@@ -161,8 +165,10 @@ app.get("/api/imdb/search", async (req: Request, res: Response) => {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
       },
     },
@@ -200,8 +206,10 @@ app.get("/api/weather/:location", async (req: Request, res: Response) => {
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
       sessionConfig: {
-        useUltraStealth: true,
-        useProxy: true,
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
         adblock: true,
         ...videoSessionConfig,
       },
@@ -245,8 +253,10 @@ app.get(
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
       hyperbrowserConfig: {
         sessionConfig: {
-          useUltraStealth: true,
-          useProxy: true,
+          useStealth: true,
+          useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+          useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+          solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
           adblock: true,
         },
       },
@@ -297,8 +307,10 @@ app.get(
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
       hyperbrowserConfig: {
         sessionConfig: {
-          useUltraStealth: true,
-          useProxy: true,
+          useStealth: true,
+          useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+          useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+          solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
           adblock: true,
         },
       },
@@ -359,8 +371,10 @@ app.get(
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
       hyperbrowserConfig: {
         sessionConfig: {
-          useUltraStealth: true,
-          useProxy: true,
+          useStealth: true,
+          useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+          useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+          solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
           adblock: true,
         },
       },
