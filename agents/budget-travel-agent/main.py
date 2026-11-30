@@ -74,7 +74,7 @@ def set_weekend_filter(page: Page, trip_duration):
         st.warning("Could not find Weekend filter option")
         return False
 
-    weekend_options = duration_options.query_selector_all("span[role='gridcell'] span")
+    weekend_options = duration_options.query_selector_all("button")
     if not weekend_options:
         st.warning("Could not find Weekend filter option")
         return False
