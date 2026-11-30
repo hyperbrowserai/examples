@@ -154,7 +154,7 @@ class HyperTrain {
     for (const chunk of chunks) {
       try {
         const response = await this.openai.chat.completions.create({
-          model: 'gpt-3.5-turbo',
+          model: 'gpt-4o-mini',
           messages: [{
             role: 'user',
             content: `Generate ${this.config.qa} question-answer pair(s) from this text:\n\n${chunk.text}\n\nFormat: Q: [question]\nA: [answer]`
