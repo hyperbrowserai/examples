@@ -242,6 +242,8 @@ Copy a skill into your agent's skills directory (for example `~/.claude/skills/`
 
 Ready-to-run [HyperAgent](https://github.com/hyperbrowserai/HyperAgent) scripts in [`task-templates/`](task-templates/). Each file is a focused automation with a Zod schema. Copy one, set `HYPERBROWSER_API_KEY`, and execute it.
 
+Templates run in a Hyperbrowser cloud session by default, with the stealth, proxy, and captcha options each template sets in `hyperbrowserConfig`. To run one in your local Chrome instead, set `USE_LOCAL_BROWSER=true`; HyperAgent then ignores `hyperbrowserConfig` and launches Chrome through Playwright. Session video recording stays opt-in: uncomment `...videoSessionConfig` and the `utils/video-recording` import in the template.
+
 | Category | Templates |
 | --- | --- |
 | [AI pipelines](task-templates/ai-pipelines/) | News sentiment, product-review analysis, Amazon and TikTok shopping recommenders |
