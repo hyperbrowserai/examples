@@ -191,6 +191,7 @@ Jupyter notebooks in [`cookbook/`](cookbook/). Install [`cookbook/requirements.t
 | Notebook | Topic |
 | --- | --- |
 | [company-researcher.ipynb](cookbook/company-researcher.ipynb) | Company research |
+| [monid-company-researcher.ipynb](cookbook/monid-company-researcher.ipynb) | Company research with Monid search and Hyperbrowser scraping |
 | [docs-qna.ipynb](cookbook/docs-qna.ipynb) | Question answering over documentation |
 | [documentation-based-coding-agent.ipynb](cookbook/documentation-based-coding-agent.ipynb) | Coding agent grounded in live docs |
 | [youtube_video_chat.ipynb](cookbook/youtube_video_chat.ipynb) | Chat with a YouTube transcript |
