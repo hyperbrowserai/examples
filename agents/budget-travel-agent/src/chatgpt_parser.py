@@ -65,7 +65,7 @@ def extract_travel_data_from_image(
     try:
         # First approach: Using JSON schema in response_format
         response = client.beta.chat.completions.parse(
-            model="gpt-4o",  # Using GPT-4o for better vision capabilities
+            model="gpt-6-luna",
             messages=[
                 {
                     "role": "system",
