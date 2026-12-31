@@ -21,7 +21,7 @@ async function summarizeRepoWithDifferentLanguage(language: string) {
   const agent = new HyperAgent({
     llm: {
       provider: "openai",
-      model: "gpt-4o",
+      model: "gpt-5.6-luna",
     },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",

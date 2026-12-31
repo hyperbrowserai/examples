@@ -143,7 +143,7 @@ async function searchTarget(
 
 async function comparePrices(searchQuery: string): Promise<ComparisonResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

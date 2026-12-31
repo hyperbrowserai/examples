@@ -13,7 +13,7 @@ async function automateForm() {
   const agent = new HyperAgent({
     llm: {
       provider: "openai",
-      model: "gpt-4o",
+      model: "gpt-5.6-luna",
     },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",

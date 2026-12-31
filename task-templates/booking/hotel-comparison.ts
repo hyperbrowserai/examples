@@ -190,7 +190,7 @@ async function searchBookingCom(
 
 async function compareHotels(params: SearchParams): Promise<ComparisonResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     localConfig: {
       args: ["--window-size=1920,1080"],
     },

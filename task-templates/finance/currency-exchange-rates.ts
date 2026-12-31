@@ -80,7 +80,7 @@ async function getExchangeRate(
   to: string
 ): Promise<z.infer<typeof ExchangeRateSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -165,7 +165,7 @@ async function convertCurrency(
   to: string
 ): Promise<ConversionResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -255,7 +255,7 @@ async function getMajorRates(
   baseCurrency: string = "USD"
 ): Promise<z.infer<typeof MultiRateSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -346,7 +346,7 @@ async function getHistoricalRates(
   to: string
 ): Promise<z.infer<typeof HistoricalRateSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -429,7 +429,7 @@ async function createRateMatrix(
   currencies: string[]
 ): Promise<Map<string, Map<string, string>>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

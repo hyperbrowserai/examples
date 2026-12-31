@@ -85,7 +85,7 @@ function formatChange(change: string): string {
 
 async function getCryptoPrice(coinId: string): Promise<CryptoData> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -164,7 +164,7 @@ async function getTopCryptos(
   limit: number = 20
 ): Promise<z.infer<typeof TopCryptosSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -247,7 +247,7 @@ async function getTopCryptos(
 
 async function getTrendingCryptos(): Promise<z.infer<typeof TrendingSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -336,7 +336,7 @@ async function compareCryptos(
   coins: string[]
 ): Promise<Map<string, z.infer<typeof CryptoQuoteSchema>>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

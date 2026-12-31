@@ -27,7 +27,7 @@ async function searchGoogleFlights() {
   const agent = new HyperAgent({
     llm: {
       provider: "openai",
-      model: "gpt-4o",
+      model: "gpt-5.6-luna",
     },
     // llm: {
     //   provider: "anthropic",

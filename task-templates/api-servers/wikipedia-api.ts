@@ -51,7 +51,7 @@ app.get("/api/wiki/summary/:title", async (req: Request, res: Response) => {
   const { lang = "en" } = req.query;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -92,7 +92,7 @@ app.get("/api/wiki/infobox/:title", async (req: Request, res: Response) => {
   const { lang = "en" } = req.query;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // llm: { provider: "anthropic", model: "claude-sonnet-4-0" },
 
     browserProvider:
@@ -141,7 +141,7 @@ app.get("/api/wiki/search", async (req: Request, res: Response) => {
   }
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o-mini" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -186,7 +186,7 @@ app.get("/api/wiki/random", async (req: Request, res: Response) => {
   const { lang = "en" } = req.query;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -223,7 +223,7 @@ app.get("/api/wiki/today", async (req: Request, res: Response) => {
   const { lang = "en" } = req.query;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

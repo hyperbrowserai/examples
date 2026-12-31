@@ -66,7 +66,7 @@ interface EarningsCalendar {
 
 async function getEarningsCalendar(date?: string): Promise<EarningsCalendar> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -198,7 +198,7 @@ async function getEarningsDetails(
   symbol: string
 ): Promise<z.infer<typeof EarningsDetailsSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -302,7 +302,7 @@ async function getEarningsDetails(
 
 async function getWeeklyEarnings(): Promise<Map<string, EarningsCalendar>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

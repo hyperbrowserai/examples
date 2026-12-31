@@ -41,7 +41,7 @@ app.get("/api/craigslist/search", async (req: Request, res: Response) => {
   }
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -87,7 +87,7 @@ app.get("/api/craigslist/housing", async (req: Request, res: Response) => {
   const maxPrice = req.query.max_price || "";
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -135,7 +135,7 @@ app.get("/api/craigslist/jobs", async (req: Request, res: Response) => {
   const { city = "sfbay", query = "" } = req.query;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -179,7 +179,7 @@ app.get("/api/craigslist/free", async (req: Request, res: Response) => {
   const { city = "sfbay" } = req.query;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

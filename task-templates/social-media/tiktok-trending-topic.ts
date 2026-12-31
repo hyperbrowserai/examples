@@ -71,7 +71,7 @@ async function downloadVideo(url: string, destPath: string): Promise<void> {
 
 async function downloadTikTokVideo(): Promise<string | null> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

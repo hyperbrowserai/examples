@@ -112,7 +112,7 @@ function extractKeywords(description: string, title: string): string[] {
 
 async function extractYouTubeVideo(videoUrl: string): Promise<VideoAnalysis> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {

@@ -80,7 +80,7 @@ app.get("/api/imdb/top250", async (req: Request, res: Response) => {
   const limit = parseInt(req.query.limit as string) || 25;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -117,7 +117,7 @@ app.get("/api/imdb/movie/:id", async (req: Request, res: Response) => {
   const { id } = req.params;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o-mini" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -160,7 +160,7 @@ app.get("/api/imdb/search", async (req: Request, res: Response) => {
   }
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o-mini" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -201,7 +201,7 @@ app.get("/api/weather/:location", async (req: Request, res: Response) => {
   const { location } = req.params;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
     hyperbrowserConfig: {
@@ -248,7 +248,7 @@ app.get(
     const limit = parseInt(req.query.limit as string) || 20;
 
     const agent = new HyperAgent({
-      llm: { provider: "openai", model: "gpt-4o-mini" },
+      llm: { provider: "openai", model: "gpt-5.6-luna" },
       browserProvider:
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
       hyperbrowserConfig: {
@@ -302,7 +302,7 @@ app.get(
     const limit = parseInt(req.query.limit as string) || 20;
 
     const agent = new HyperAgent({
-      llm: { provider: "openai", model: "gpt-4o-mini" },
+      llm: { provider: "openai", model: "gpt-5.6-luna" },
       browserProvider:
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
       hyperbrowserConfig: {
@@ -366,7 +366,7 @@ app.get(
     const limit = parseInt(req.query.limit as string) || 20;
 
     const agent = new HyperAgent({
-      llm: { provider: "openai", model: "gpt-4o-mini" },
+      llm: { provider: "openai", model: "gpt-5.6-luna" },
       browserProvider:
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
       hyperbrowserConfig: {

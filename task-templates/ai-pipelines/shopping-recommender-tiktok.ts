@@ -116,7 +116,7 @@ Please provide:
 
 async function tiktokShopRecommender(criteria: ShoppingCriteria) {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // default provider is openai
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",

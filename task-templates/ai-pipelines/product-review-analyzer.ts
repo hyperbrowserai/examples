@@ -187,7 +187,7 @@ Bottom Line: [one sentence]`;
 
 async function productReviewAnalyzer(sources: ReviewSource[]) {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
 
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
