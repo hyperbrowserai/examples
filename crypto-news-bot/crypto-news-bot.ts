@@ -42,7 +42,7 @@ async function fetchNewsMarkdown(url: string): Promise<string | null> {
 async function generateSummary(content: string): Promise<string> {
   const truncatedContent = content.length > 80000 ? content.substring(0, 80000) : content;
   const chat = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: truncatedContent },
@@ -69,7 +69,7 @@ async function saveCache(content: string): Promise<void> {
 
 async function detectChanges(oldContent: string, newContent: string): Promise<boolean> {
   const chat = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [
       { role: "system", content: "Compare these two crypto news contents. Return 'YES' if there are significant new articles or updates, 'NO' if minimal changes." },
       { role: "user", content: `OLD:\n${oldContent.substring(0, 40000)}\n\nNEW:\n${newContent.substring(0, 40000)}` },

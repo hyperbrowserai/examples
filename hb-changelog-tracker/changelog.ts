@@ -44,7 +44,7 @@ async function scrapeAndSummarize(url: string): Promise<string | null> {
   }
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: result.data.markdown },

@@ -387,7 +387,7 @@ async function checkForNewContent(): Promise<void> {
       const prompt = getRandomPrompt(argv.vibe);
       
       const completion = await openai.chat.completions.create({
-        model: "gpt-4o",
+        model: "gpt-6-luna",
         messages: [
           { role: "system", content: prompt },
           { 
@@ -395,7 +395,6 @@ async function checkForNewContent(): Promise<void> {
             content: `Recent update from ${url}:\n\n${scrape.data.markdown}\n\nCreate a ${argv.tone} tweet that captures the most interesting/important aspect of this update. Make it feel authentic and valuable to your audience.`
           },
         ],
-        temperature: 0.8, // Add some randomness for variety
       });
 
       const response = completion.choices[0].message.content;

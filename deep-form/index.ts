@@ -90,7 +90,7 @@ const main = async () => {
   console.log(chalk.blue("\n🧠 Analyzing form structure with OpenAI...\n"));
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o",
+    model: "gpt-6-luna",
     messages: [
       {
         role: "system",

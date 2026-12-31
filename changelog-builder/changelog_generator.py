@@ -46,7 +46,7 @@ def call_openai_api(content: str) -> str:
     client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",  # Use an appropriate model
+        model="gpt-6-luna",  # Use an appropriate model
         messages=[
             {
                 "role": "system",
@@ -54,8 +54,7 @@ def call_openai_api(content: str) -> str:
             },
             {"role": "user", "content": content},
         ],
-        temperature=0.2,  # Low temperature for consistent output
-        max_tokens=6000,
+        max_completion_tokens=6000,
     )
 
     return response.choices[0].message.content or "N/A"
