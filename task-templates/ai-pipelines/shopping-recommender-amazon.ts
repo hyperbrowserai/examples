@@ -67,6 +67,12 @@ async function extractAmazonProducts(
     ProductSchema
   );
 
+  if (!result?.products) {
+    throw new Error(
+      "Could not extract products from Amazon (the page may be blocked or empty)"
+    );
+  }
+
   return result.products;
 }
 

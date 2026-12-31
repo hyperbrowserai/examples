@@ -10,9 +10,11 @@ export interface LLMOptions {
 
 export class LLMService {
   private openai: OpenAI;
+  private options: LLMOptions;
 
   constructor(apiKey: string, options: LLMOptions = {}) {
     this.openai = new OpenAI({ apiKey });
+    this.options = options;
   }
 
   async processCrawlData(
@@ -22,8 +24,10 @@ export class LLMService {
   ): Promise<string> {
     console.log(chalk.blue('🤖 Processing data with LLM...'));
 
+    options = { ...this.options, ...options };
+
     try {
-      const model = options.model || 'gpt-4o-mini';
+      const model = options.model || 'gpt-6-luna';
       
       const combinedContent = crawlResults
         .map(result => `URL: ${result.url}\nTitle: ${result.title}\nContent: ${this.truncateContent(result.content, 2000)}`)
@@ -38,8 +42,8 @@ export class LLMService {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt }
         ],
-        temperature: options.temperature || 0.7,
-        max_tokens: options.maxTokens || 2000,
+        ...(options.temperature !== undefined && { temperature: options.temperature }),
+        max_completion_tokens: options.maxTokens || 2000,
       });
 
       const result = completion.choices[0]?.message?.content || '';

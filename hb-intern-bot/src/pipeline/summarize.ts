@@ -63,7 +63,7 @@ Format as JSON:
 
   try {
     const response = await openaiClient.chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: 'gpt-6-luna',
       messages: [
         {
           role: 'system',
@@ -74,8 +74,9 @@ Format as JSON:
           content: prompt
         }
       ],
-      max_tokens: 200,
-      temperature: 0.3
+      max_completion_tokens: 200,
+      // Without reasoning_effort "none", gpt-6-luna can spend the whole 200-token cap thinking. openai@4's types predate "none".
+      ...({ reasoning_effort: 'none' } as object),
     });
 
     const content = response.choices[0]?.message?.content;

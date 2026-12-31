@@ -158,7 +158,7 @@ program
   .argument('<instruction>', 'Natural language instruction for crawling and processing')
   .option('--json', 'Output results in JSON format')
   .option('-o, --out <file>', 'Save output to file')
-  .option('-m, --model <model>', 'OpenAI model to use (default: gpt-4o)')
+  .option('-m, --model <model>', 'OpenAI model to use (default: gpt-6-luna)')
   .option('-v, --verbose', 'Enable verbose logging')
   .action(runLLMCrawl);
 

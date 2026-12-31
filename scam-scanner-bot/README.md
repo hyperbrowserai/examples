@@ -59,8 +59,8 @@ OPENAI_API_KEY=sk-xxx
 # Build the project
 pnpm run build
 
-# Scan a suspicious store
-node dist/index.js --url https://suspect-store.xyz
+# Scan a suspicious store (enter the store URL when prompted)
+node dist/scam-scanner-bot.js
 ```
 
 ---

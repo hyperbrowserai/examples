@@ -1,17 +1,9 @@
 import "dotenv/config";
 import HyperAgent from "@hyperbrowser/agent";
-import { Hyperbrowser } from "@hyperbrowser/sdk";
 import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 
-const client = new Hyperbrowser({
-  apiKey: process.env.HYPERBROWSER_API_KEY,
-});
-
 async function main() {
-  const session = await client.sessions.create({
-    solveCaptchas: true,
-  });
   console.log("\n\n===Starting HyperAgent===\n\n");
 
   const agent = new HyperAgent();

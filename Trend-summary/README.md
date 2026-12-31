@@ -54,6 +54,10 @@ The tool uses HyperBrowser's AI agent capabilities to:
 2. Open a second browser page to search Reddit for related discussions
 3. Analyze and summarize the discussions to provide insights
 
+## Known limitations
+
+HyperAgent runs a local browser here, so requests come from your own IP. Reddit blocks many datacenter and cloud IPs with a "You've been blocked by network security" page that asks you to log in or use a developer token. When that happens the Hacker News step still works, but the Reddit summary reports that Reddit could not be accessed. Run it from a residential network to get the Reddit summary.
+
 ## Dependencies
 
 - `@hyperbrowser/agent` (v0.3.1) & `@hyperbrowser/sdk` (v0.48.1): For browser automation with AI
