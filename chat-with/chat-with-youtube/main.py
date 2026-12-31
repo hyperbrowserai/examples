@@ -192,7 +192,10 @@ def chat_with_transcript(transcript_segments, prompt, chat_history=None):
 
         # Call OpenAI API
         response = client.chat.completions.create(
-            model="gpt-4o-mini", messages=messages, temperature=0.7, max_tokens=500
+            model="gpt-6-luna",
+            messages=messages,
+            max_completion_tokens=500,
+            reasoning_effort="none",
         )
 
         # Store the full response as a dictionary
