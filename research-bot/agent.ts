@@ -70,7 +70,7 @@ async function analyzeContent(id: string, url: string, prevText: string | null, 
     : `Analyze changes for ${id}:\n\nPREVIOUS:\n${prevText?.slice(0, 2000)}\n\nCURRENT:\n${currText.slice(0, 2000)}`;
 
   const response = await openai.chat.completions.create({
-    model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+    model: process.env.OPENAI_MODEL || 'gpt-6-luna',
     messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userContent }]
   });
   return response.choices[0]?.message?.content || (isInitial ? 'Initial baseline established' : 'No analysis available');
@@ -78,7 +78,7 @@ async function analyzeContent(id: string, url: string, prevText: string | null, 
 
 async function generatePlan(urls: string[]): Promise<string> {
   const response = await openai.chat.completions.create({
-    model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+    model: process.env.OPENAI_MODEL || 'gpt-6-luna',
     messages: [
       { role: 'system', content: 'You are a research intern. Create a brief monitoring plan (3-4 sentences max per URL) explaining what to watch and why it matters. Keep it clean and Slack-ready with minimal formatting.' },
       { role: 'user', content: `Brief monitoring plan for: ${urls.join(', ')}` }

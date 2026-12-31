@@ -123,7 +123,7 @@ const result = await hb.scrape.startAndWait({
 
 // Real data analysis with OpenAI
 const response = await openai.chat.completions.create({
-  model: 'gpt-4o-mini',
+  model: 'gpt-6-luna',
   messages: [
     { role: 'system', content: systemPrompt },
     { role: 'user', content: userContent }
@@ -136,7 +136,7 @@ const response = await openai.chat.completions.create({
 Single-file TypeScript implementation (~260 LOC):
 
 - **Hyperbrowser SDK**: Fast web scraping via `scrape.startAndWait()`
-- **OpenAI Integration**: GPT-4o-mini for intelligent summarization
+- **OpenAI Integration**: `gpt-6-luna` for intelligent summarization
 - **Concurrent Processing**: Batch processing with 4-URL concurrency
 - **Timeout Protection**: 60-second per-URL timeout with graceful failures
 - **State Management**: JSON snapshots for change detection
