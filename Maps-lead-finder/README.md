@@ -1,6 +1,6 @@
 # Maps Lead Finder
 
-This project is a command-line tool that uses HyperAgent and OpenAI's GPT-4o to find business leads from Google Maps for a specified area and business type. It returns a list of businesses with their name, address, and contact information.
+This project is a command-line tool that uses HyperAgent and OpenAI's GPT-6 Luna to find business leads from Google Maps for a specified area and business type. It returns a list of businesses with their name, address, and contact information.
 
 ## Features
 

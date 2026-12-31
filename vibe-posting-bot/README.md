@@ -18,7 +18,7 @@ Transform your social media presence with an AI-powered bot that:
 🔍 **Smart Change Detection** - Only posts when new content is detected using content hashing
 🎭 **Multiple Personalities** - Choose from founder, dev, investor, or casual vibes
 📝 **Typefully Integration** - Automatically creates drafts in your Typefully account
-🎯 **Authentic Voice** - Uses GPT-4 with advanced prompts to sound human, not robotic
+🎯 **Authentic Voice** - Uses GPT-6 Luna with advanced prompts to sound human, not robotic
 🧪 **Dry Run Mode** - Test the bot without actually posting
 🔄 **Content Tracking** - Maintains state to avoid duplicate posts
 
@@ -111,7 +111,7 @@ You can customize these URLs by editing the `urls` array in `vibe-posting-bot.ts
 
 1. **Content Scraping**: Uses Hyperbrowser SDK to scrape configured URLs and extract markdown content
 2. **Change Detection**: Generates SHA-256 content hashes and compares with previously seen content stored in `seen-content.json`
-3. **AI Generation**: When new content is detected, uses GPT-4 with personality-specific prompts to generate authentic tweets
+3. **AI Generation**: When new content is detected, uses GPT-6 Luna with personality-specific prompts to generate authentic tweets
 4. **Draft Creation**: Posts generated tweets as drafts to Typefully for your review
 5. **State Management**: Updates the seen content file to prevent duplicate posts
 6. **Continuous Monitoring**: Runs on a cron schedule (default: every 3 hours)
@@ -150,11 +150,9 @@ const SYSTEM_PROMPTS = {
 };
 ```
 
-### Adjusting the Temperature
+### Adjusting Variety
 
-The bot uses GPT-4 with `temperature: 0.8` for variety (line 356). You can adjust this:
-- Lower (0.3-0.5): More consistent, predictable output
-- Higher (0.8-1.0): More creative, varied output
+The bot uses OpenAI's `gpt-6-luna`, which does not accept a custom `temperature`. Variety comes from the rotating prompt variations in each vibe, so add or edit prompts in `SYSTEM_PROMPTS` to change how varied the tweets are.
 
 ---
 
@@ -208,7 +206,7 @@ The `--schedule` parameter uses standard cron syntax for scheduling the bot runs
 ### Dependencies
 
 - **[@hyperbrowser/sdk](https://www.npmjs.com/package/@hyperbrowser/sdk)** (v0.51.0) - Browser automation and web scraping
-- **[openai](https://www.npmjs.com/package/openai)** (v5.7.0) - GPT-4 integration for tweet generation
+- **[openai](https://www.npmjs.com/package/openai)** (v5.7.0) - GPT-6 Luna integration for tweet generation
 - **[axios](https://www.npmjs.com/package/axios)** (v1.10.0) - HTTP client for Typefully API
 - **[node-cron](https://www.npmjs.com/package/node-cron)** (v3.0.3) - Cron job scheduling
 - **[yargs](https://www.npmjs.com/package/yargs)** (v18.0.0) - CLI argument parsing
@@ -234,7 +232,7 @@ The `--schedule` parameter uses standard cron syntax for scheduling the bot runs
 ```
 URLs → Hyperbrowser Scrape → Content Hash → Change Detection
                                                     ↓
-Typefully Draft ← GPT-4 Generation ← New Content Detected
+Typefully Draft ← GPT-6 Luna Generation ← New Content Detected
 ```
 
 ---

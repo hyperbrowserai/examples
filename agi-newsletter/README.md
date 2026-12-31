@@ -5,7 +5,7 @@ An automated newsletter system that scrapes the latest AI news from top sources,
 ## 🌟 Features
 
 - **Multi-source Scraping**: Automatically scrapes content from major AI news sources
-- **AI-Powered Content Generation**: Uses OpenAI GPT-4 to create engaging newsletter content
+- **AI-Powered Content Generation**: Uses OpenAI GPT-6 Luna to create engaging newsletter content
 - **Personalized Delivery**: Sends customized newsletters to each subscriber
 - **Email Integration**: Reliable email delivery through Resend API
 - **TypeScript**: Full type safety and modern development experience
@@ -102,7 +102,7 @@ const emailResponse = await resend.emails.send({
 
 1. **Web Scraping**: The system uses Hyperbrowser SDK to scrape markdown content from configured news sources
 2. **Content Processing**: All scraped content is combined and processed
-3. **AI Generation**: OpenAI GPT-4 generates a friendly, engaging newsletter from the scraped content
+3. **AI Generation**: OpenAI GPT-6 Luna generates a friendly, engaging newsletter from the scraped content
 4. **Personalization**: Each newsletter is personalized with the recipient's name
 5. **Email Delivery**: Newsletters are sent via Resend to all configured subscribers
 
