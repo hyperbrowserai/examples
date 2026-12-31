@@ -31,7 +31,7 @@ async function searchGoogleFlights() {
     },
     // llm: {
     //   provider: "anthropic",
-    //   model: "claude-sonnet-4-0",
+    //   model: "claude-sonnet-4-6",
     // },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",

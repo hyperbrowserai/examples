@@ -24,7 +24,7 @@ async function scheduleOpenTable(): Promise<string> {
     agent = new HyperAgent({
       llm: {
         provider: "anthropic",
-        model: "claude-sonnet-4-0",
+        model: "claude-sonnet-4-6",
       },
       browserProvider:
         process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
