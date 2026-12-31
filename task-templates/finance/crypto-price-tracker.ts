@@ -85,17 +85,19 @@ function formatChange(change: string): string {
 
 async function getCryptoPrice(coinId: string): Promise<CryptoData> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`🪙 Getting crypto price for: ${coinId}\n`);
@@ -162,17 +164,19 @@ async function getTopCryptos(
   limit: number = 20
 ): Promise<z.infer<typeof TopCryptosSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`🪙 Getting top ${limit} cryptocurrencies...\n`);
@@ -243,17 +247,19 @@ async function getTopCryptos(
 
 async function getTrendingCryptos(): Promise<z.infer<typeof TrendingSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log(`🔥 Getting trending cryptocurrencies...\n`);
@@ -330,17 +336,19 @@ async function compareCryptos(
   coins: string[]
 ): Promise<Map<string, z.infer<typeof CryptoQuoteSchema>>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   const quotes = new Map<string, z.infer<typeof CryptoQuoteSchema>>();

@@ -75,7 +75,7 @@ const main = async () => {
     }
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
       messages: [
         { role: "system", content: SYSTEM_PROMPT + "\n\n" + scrapeResult.data!.markdown },
         { role: "user", content: userQuestion },

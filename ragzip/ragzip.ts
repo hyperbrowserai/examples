@@ -165,7 +165,7 @@ const compressWithOpenAI = async (chunks: Chunk[]): Promise<Chunk[]> => {
       
       try {
         const response = await openai.chat.completions.create({
-          model: 'gpt-4o-mini',
+          model: 'gpt-6-luna',
           messages: [{
             role: 'system',
             content: 'Compress the following text to 25-60% of its original length while preserving all key information, facts, and context. Maintain readability and coherence.'
@@ -173,8 +173,8 @@ const compressWithOpenAI = async (chunks: Chunk[]): Promise<Chunk[]> => {
             role: 'user',
             content: chunks[i].content
           }],
-          max_tokens: Math.floor(chunks[i].tokens * 0.6),
-          temperature: 0.1
+          max_completion_tokens: Math.floor(chunks[i].tokens * 0.6),
+          reasoning_effort: 'none'
         });
         
         const result = response.choices[0]?.message?.content?.trim();

@@ -98,17 +98,19 @@ interface TableExtractionResult {
  */
 async function extractInfobox(url: string): Promise<TableExtractionResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("=".repeat(60));
@@ -172,18 +174,19 @@ async function extractDataTable(
   tableDescription: string = "the main data table"
 ): Promise<TableExtractionResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("=".repeat(60));
@@ -244,17 +247,19 @@ async function extractRankedTable(
   tableDescription: string = "the ranked list or leaderboard"
 ): Promise<TableExtractionResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("=".repeat(60));
@@ -313,17 +318,19 @@ async function extractComparisonTable(
   tableDescription: string = "the comparison table"
 ): Promise<TableExtractionResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("=".repeat(60));
@@ -409,17 +416,19 @@ async function extractAllTables(url: string): Promise<TableExtractionResult> {
   });
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("=".repeat(60));
@@ -491,17 +500,19 @@ async function extractSortedTable(
   sortOrder: "ascending" | "descending" = "descending"
 ): Promise<TableExtractionResult> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("=".repeat(60));

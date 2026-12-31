@@ -15,7 +15,7 @@
     "yargs": "^17",
     "cheerio": "^1",
     "dotenv": "^16",
-    "openai": "^4"
+    "openai": "^6.49.0"
   },
   "devDependencies": {
     "ts-node": "^10",

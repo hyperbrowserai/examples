@@ -58,7 +58,7 @@ IMPORTANT: Return ONLY the JSON object below, with no markdown formatting, no ex
 }
 `;
   const res = await openai.chat.completions.create({
-    model: "gpt-4o",
+    model: "gpt-6-luna",
     messages: [{ role: "user", content: prompt }],
   });
   

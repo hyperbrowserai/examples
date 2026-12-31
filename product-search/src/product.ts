@@ -265,13 +265,12 @@ async function sortProductsBySimilarity(
 
     // Call OpenAI API
     const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
       messages: [
         { role: "system", content: "You are a helpful assistant that ranks products by similarity." },
         { role: "user", content: prompt }
       ],
       response_format: zodResponseFormat(z.object({ rankedProducts: z.array(z.number()) }), "rankedProducts"),
-      temperature: 0.3,
     });
 
 
