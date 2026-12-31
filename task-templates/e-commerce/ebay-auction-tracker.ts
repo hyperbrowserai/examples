@@ -120,7 +120,7 @@ async function searchAuctions(
   options: { minPrice?: number; maxPrice?: number; endingSoon?: boolean } = {}
 ): Promise<z.infer<typeof AuctionSchema>["auctions"]> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // uncomment to run with hyperbrowser provider
     // browserProvider: "Hyperbrowser",
     // hyperbrowserConfig: {
@@ -212,7 +212,7 @@ async function getAuctionDetails(
   auctionUrl: string
 ): Promise<z.infer<typeof AuctionDetailSchema>> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // uncomment to run with hyperbrowser provider
     //  browserProvider: "Hyperbrowser",
     // hyperbrowserConfig: {
@@ -314,7 +314,7 @@ async function checkTrackedAuctions(): Promise<AuctionAlert[]> {
   }
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // uncomment to run with hyperbrowser provider
     // browserProvider: "Hyperbrowser",
     // hyperbrowserConfig: {
