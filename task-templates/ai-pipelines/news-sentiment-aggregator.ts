@@ -108,9 +108,8 @@ Please provide a comprehensive analysis:
    - Stories that need more context`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [{ role: "user", content: prompt }],
-    temperature: 0.5,
   });
 
   return completion.choices[0].message.content;
@@ -134,9 +133,8 @@ Create a 2-minute read briefing that:
 Keep it professional but accessible.`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [{ role: "user", content: prompt }],
-    temperature: 0.7,
   });
 
   return completion.choices[0].message.content;
