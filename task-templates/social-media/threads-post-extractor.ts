@@ -68,7 +68,7 @@ async function extractThreadsProfile(
   username: string
 ): Promise<ThreadsExtraction> {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // uncomment to run with hyperbrowser provider
     // browserProvider: "Hyperbrowser",
     // hyperbrowserConfig: {
