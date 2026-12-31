@@ -69,7 +69,7 @@ llmcrawl <instruction> [options]
 Options:
   --json              Output results in JSON format
   -o, --out <file>    Save output to file  
-  -m, --model <model> OpenAI model (default: gpt-4-turbo-preview)
+  -m, --model <model> OpenAI model (default: gpt-6-luna)
   -v, --verbose       Enable verbose logging
   -h, --help          Show help
 ```
