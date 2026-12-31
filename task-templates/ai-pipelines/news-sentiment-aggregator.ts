@@ -108,9 +108,8 @@ Please provide a comprehensive analysis:
    - Stories that need more context`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [{ role: "user", content: prompt }],
-    temperature: 0.5,
   });
 
   return completion.choices[0].message.content;
@@ -134,9 +133,8 @@ Create a 2-minute read briefing that:
 Keep it professional but accessible.`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [{ role: "user", content: prompt }],
-    temperature: 0.7,
   });
 
   return completion.choices[0].message.content;
@@ -146,18 +144,20 @@ async function newsSentimentAggregator(customSources?: NewsSource[]) {
   const sources = customSources || NEWS_SOURCES;
 
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
 
-    // uncomment to run with hyperbrowser provider
-    // browserProvider: "Hyperbrowser",
-    // hyperbrowserConfig: {
-    //   sessionConfig: {
-    //     useUltraStealth: true,
-    //     useProxy: true,
-    //     adblock: true,
-    //     ...videoSessionConfig,
-    //   },
-    // },
+    browserProvider:
+      process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",
+    hyperbrowserConfig: {
+      sessionConfig: {
+        useStealth: true,
+        useUltraStealth: process.env.HYPERBROWSER_ULTRA_STEALTH === "true",
+        useProxy: process.env.HYPERBROWSER_USE_PROXY === "true",
+        solveCaptchas: process.env.HYPERBROWSER_SOLVE_CAPTCHAS === "true",
+        adblock: true,
+        // ...videoSessionConfig,
+      },
+    },
   });
 
   console.log("📰 News Sentiment Aggregator\n");
