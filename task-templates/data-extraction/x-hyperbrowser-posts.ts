@@ -44,7 +44,7 @@ async function extractXPage(): Promise<XPageResult> {
     agent = new HyperAgent({
       llm: {
         provider: "openai",
-        model: "gpt-4o",
+        model: "gpt-5.6-luna",
       },
       // uncomment to run with hyperbrowser provider
       // browserProvider: "Hyperbrowser",
