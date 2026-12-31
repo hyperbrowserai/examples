@@ -122,15 +122,16 @@ Make sure the Amazon search URLs are properly formatted with the actual product 
     console.time("claude-api")
 
     const msg = await anthropic.messages.create({
-      model: "claude-sonnet-4-5",
-      max_tokens: 3000,
+      model: "claude-sonnet-5-6",
+      // Sonnet 5.6 always thinks first, and thinking counts toward max_tokens.
+      max_tokens: 19000,
       messages: [{ role: "user", content: prompt }],
     })
 
     console.timeEnd("claude-api")
     
     // Parse JSON from Claude
-    const text = (msg.content[0] as any).text
+    const text = msg.content.find((block): block is Anthropic.TextBlock => block.type === "text")?.text ?? ""
     console.log("Claude response length:", text.length)
     
     // Extract JSON (handle markdown code blocks)

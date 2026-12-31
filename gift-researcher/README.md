@@ -8,7 +8,7 @@ An AI-powered gift research engine that scrapes the web to find the perfect gift
 
 ## Features
 - **Deep Web Scraping**: Uses **Hyperbrowser** to browse web pages and Google results live.
-- **AI Analysis**: Claude 4.5 Sonnet reads the scraped content to extract hidden gems.
+- **AI Analysis**: Claude Sonnet 5.6 reads the scraped content to extract hidden gems.
 - **Personalized**: Tailors results to specific interests, age, and vibe.
 - **Festive UI**: A clean, minimal interface with a touch of holiday magic.
 
@@ -64,6 +64,6 @@ This project demonstrates how to use **Hyperbrowser** to build "Research Agents"
 - Next.js 14
 - Tailwind CSS + shadcn/ui
 - Hyperbrowser Scrape API
-- Anthropic Claude 3.5 Sonnet
+- Anthropic Claude Sonnet 5.6
 
 Follow @hyperbrowser for updates.
