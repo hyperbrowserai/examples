@@ -105,9 +105,8 @@ Please analyze these products and provide:
 Be specific about why each recommendation fits the user's needs.`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: "gpt-6-luna",
     messages: [{ role: "user", content: prompt }],
-    temperature: 0.7,
   });
 
   return completion.choices[0].message.content;
@@ -115,7 +114,7 @@ Be specific about why each recommendation fits the user's needs.`;
 
 async function amazonShoppingRecommender(preferences: UserPreferences) {
   const agent = new HyperAgent({
-    llm: { provider: "openai", model: "gpt-4o" },
+    llm: { provider: "openai", model: "gpt-5.6-luna" },
     // uncomment to run with hyperbrowser provider
     // browserProvider: "Hyperbrowser",
     // hyperbrowserConfig: {
