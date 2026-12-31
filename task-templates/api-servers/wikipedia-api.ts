@@ -93,7 +93,7 @@ app.get("/api/wiki/infobox/:title", async (req: Request, res: Response) => {
 
   const agent = new HyperAgent({
     llm: { provider: "openai", model: "gpt-5.6-luna" },
-    // llm: { provider: "anthropic", model: "claude-sonnet-4-0" },
+    // llm: { provider: "anthropic", model: "claude-sonnet-4-6" },
 
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",

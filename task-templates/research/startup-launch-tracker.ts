@@ -27,7 +27,7 @@ const A16zStartupSchema = z.object({
 
 async function scrapeA16zPortfolio() {
   const agent = new HyperAgent({
-    llm: { provider: "anthropic", model: "claude-sonnet-4-0" },
+    llm: { provider: "anthropic", model: "claude-sonnet-4-6" },
     // llm: { provider: "gemini", model: "gemini-3-pro" },
     browserProvider:
       process.env.USE_LOCAL_BROWSER === "true" ? "Local" : "Hyperbrowser",

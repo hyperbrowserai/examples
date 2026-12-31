@@ -8,8 +8,6 @@ from playwright.sync_api import (
     ElementHandle,
 )
 import os
-from openai import OpenAI
-import base64
 import time
 from dotenv import load_dotenv
 from PIL import Image
@@ -266,56 +264,6 @@ def take_screenshot(
             return None
         finally:
             client.sessions.stop(session.id)
-
-
-@st.cache_data(show_spinner=False)
-def analyze_screenshot_with_openai(screenshot_path):
-    """
-    Analyze the screenshot using OpenAI's Vision capabilities
-    """
-    client = OpenAI(api_key=openai_api_key)
-
-    # Read the image and encode it to base64
-    with open(screenshot_path, "rb") as image_file:
-        encoded_image = base64.b64encode(image_file.read()).decode("utf-8")
-
-    # Create the prompt for analysis
-    prompt = """
-    Analyze this screenshot from Google Travel and extract the following information:
-    1. Travel start and end dates
-    2. Cost of travel (flight prices, train tickets, etc.)
-    3. Travel time (separate plane travel from other modes if multiple options are shown)
-    4. Approximate stay cost (hotels, accommodations)
-    
-    Format your response in a structured way with clear sections for each type of information.
-    If any information is not visible in the screenshot, indicate that it's not available.
-    Be precise with numbers and dates that you can clearly read.
-    """
-
-    # Call the API
-    try:
-        response = client.chat.completions.create(
-            model="gpt-4-vision-preview",
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": prompt},
-                        {
-                            "type": "image_url",
-                            "image_url": {
-                                "url": f"data:image/jpeg;base64,{encoded_image}"
-                            },
-                        },
-                    ],
-                }
-            ],
-            max_tokens=1000,
-        )
-
-        return response.choices[0].message.content
-    except Exception as e:
-        return f"Error analyzing image with OpenAI: {str(e)}"
 
 
 def display_travel_data(travel_data: list[TravelDestination], from_location: str):
