@@ -1,12 +1,12 @@
 # Changelog Tracker
 
-A Node.js application that monitors various tech blogs for updates and sends summaries to Slack. Built with [Hyperbrowser](https://hyperbrowser.ai) for web scraping and OpenAI's GPT-4 for summarization.
+A Node.js application that monitors various tech blogs for updates and sends summaries to Slack. Built with [Hyperbrowser](https://hyperbrowser.ai) for web scraping and OpenAI's GPT-6 Luna for summarization.
 
 ## Features
 
 - Monitors multiple tech blogs including OpenAI, Anthropic, DeepMind, Y Combinator, and HuggingFace
 - Automatically scrapes new content using Hyperbrowser's reliable scraping API
-- Generates concise, changelog-style summaries using GPT-4
+- Generates concise, changelog-style summaries using GPT-6 Luna
 - Sends notifications to Slack when updates are detected
 
 ## Prerequisites

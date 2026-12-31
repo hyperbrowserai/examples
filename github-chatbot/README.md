@@ -5,7 +5,7 @@ An intelligent chatbot that scrapes GitHub repositories and answers questions ab
 ## Features
 
 - 🔍 **Repository Scraping**: Automatically scrapes GitHub repositories including README files, code structure, and metadata
-- 🤖 **AI-Powered Responses**: Uses OpenAI's GPT-4o-mini to provide intelligent answers about the repository
+- 🤖 **AI-Powered Responses**: Uses OpenAI's GPT-6 Luna to provide intelligent answers about the repository
 - 💬 **Interactive Chat**: Real-time question and answer interface
 - 📊 **Comprehensive Analysis**: Analyzes file structure, documentation, issues, pull requests, and more
 
@@ -93,7 +93,7 @@ The chatbot can answer questions about:
 ## Technical Details
 
 - **Web Scraping**: Uses Hyperbrowser SDK for intelligent GitHub scraping
-- **AI Processing**: Leverages OpenAI's GPT-4o-mini for natural language processing
+- **AI Processing**: Leverages OpenAI's GPT-6 Luna for natural language processing
 - **Data Extraction**: Focuses on markdown content, file structures, and repository metadata
 - **Interactive Interface**: Built with readline-sync for seamless command-line interaction
 

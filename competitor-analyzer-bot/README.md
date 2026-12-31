@@ -52,7 +52,7 @@ npx ts-node competitor-analysis.ts
 
 - **URL Validation**: Automatically validates and filters invalid URLs
 - **Web Scraping**: Uses Hyperbrowser to scrape website content in markdown format
-- **AI Analysis**: Leverages OpenAI's GPT-4 to extract competitive insights
+- **AI Analysis**: Leverages OpenAI's GPT-6 Luna to extract competitive insights
 - **Structured Output**: Generates reports with:
   - Website headlines
   - Key features

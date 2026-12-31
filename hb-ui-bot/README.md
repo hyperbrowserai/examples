@@ -5,7 +5,7 @@ A powerful UI analysis tool that captures website screenshots using Hyperbrowser
 ## Features
 
 - 📸 **Screenshot Capture**: Uses Hyperbrowser's official screenshot API to capture actual website visuals
-- 🧠 **AI Vision Analysis**: OpenAI GPT-4o analyzes screenshots for comprehensive UI/UX insights
+- 🧠 **AI Vision Analysis**: OpenAI GPT-6 Luna analyzes screenshots for comprehensive UI/UX insights
 - 🎨 **Color Detection**: Automatically extracts colors from HTML and visual analysis
 - 🖋️ **Font Analysis**: Identifies typography choices and hierarchy
 - 💡 **Smart Suggestions**: AI-powered improvement recommendations
@@ -163,7 +163,7 @@ Uses Hyperbrowser's official `scrape.startAndWait()` method with:
 - `waitFor: 2000` - ensures page is fully rendered
 
 ### AI Vision Analysis
-- **Model**: OpenAI GPT-4o with vision capabilities
+- **Model**: OpenAI GPT-6 Luna with vision capabilities
 - **Input**: Base64-encoded screenshot + analysis prompt
 - **Output**: Comprehensive UI/UX analysis and recommendations
 

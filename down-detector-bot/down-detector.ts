@@ -89,7 +89,7 @@ async function checkProviderStatus(url: string): Promise<Status | null> {
     // Then process with OpenAI
     const currentTime = new Date().toISOString();
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: `Current time: ${currentTime}\n\nAnalyze this DownDetector page for CURRENT status only:\n\n${scrapedContent}` }

@@ -51,7 +51,7 @@ Keep each section concise and actionable.`;
 
   try {
     const response = await openai.chat.completions.create({
-      model: 'gpt-4o',
+      model: 'gpt-6-luna',
       messages: [{ 
         role: 'user', 
         content: [
@@ -65,8 +65,8 @@ Keep each section concise and actionable.`;
           }
         ]
       }],
-      max_tokens: 1000,
-      temperature: 0.7
+      max_completion_tokens: 1000,
+      reasoning_effort: 'none'
     });
 
     return response.choices[0]?.message?.content || null;

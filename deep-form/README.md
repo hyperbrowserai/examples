@@ -116,7 +116,7 @@ This appears to be a standard login form with proper security measures:
 
 - **TypeScript** - Type-safe development
 - **Hyperbrowser SDK** - Web scraping and browser automation
-- **OpenAI GPT-4** - AI-powered form analysis
+- **OpenAI GPT-6 Luna** - AI-powered form analysis
 - **Chalk** - Beautiful terminal colors
 - **Dotenv** - Environment variable management
 

@@ -5,7 +5,7 @@ An intelligent cryptocurrency news aggregator that automatically scrapes, summar
 ## ✨ Features
 
 - 🔍 **Smart News Scraping**: Automatically scrapes content from top crypto news sources
-- 🤖 **AI-Powered Summaries**: Uses OpenAI GPT-4 to generate concise, impactful news summaries
+- 🤖 **AI-Powered Summaries**: Uses OpenAI GPT-6 Luna to generate concise, impactful news summaries
 - 📅 **Scheduled Updates**: Daily digest at 9 AM + periodic updates throughout the day
 - 🔄 **Change Detection**: Intelligent content comparison to avoid spam notifications
 - 💬 **Slack Integration**: Seamless delivery to your Slack workspace via webhooks

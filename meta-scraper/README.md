@@ -1,12 +1,12 @@
 # Meta Scraper Tool
 
-A powerful web scraping tool that extracts and analyzes meta tags from websites using AI. This tool combines Hyperbrowser's web scraping capabilities with OpenAI's GPT-4 to provide comprehensive meta tag analysis and insights.
+A powerful web scraping tool that extracts and analyzes meta tags from websites using AI. This tool combines Hyperbrowser's web scraping capabilities with OpenAI's GPT-6 Luna to provide comprehensive meta tag analysis and insights.
 
 ## Features
 
 - 🌐 Interactive URL input via terminal
 - 🔍 Reliable web scraping with Hyperbrowser
-- 🤖 AI-powered meta tag analysis using GPT-4
+- 🤖 AI-powered meta tag analysis using GPT-6 Luna
 - 📊 Structured JSON output with:
   - Page title and description
   - Open Graph tags (title, description, image)
@@ -84,7 +84,7 @@ Enter any website URL and the tool will:
 
 1. **Web Scraping**: Uses Hyperbrowser to reliably scrape website content, handling JavaScript-heavy sites
 2. **Meta Extraction**: Extracts various meta tags including standard HTML meta tags and Open Graph properties
-3. **AI Analysis**: Uses GPT-4 to analyze the content and generate insights about the website's purpose and use cases
+3. **AI Analysis**: Uses GPT-6 Luna to analyze the content and generate insights about the website's purpose and use cases
 4. **Structured Output**: Returns clean, structured JSON data for easy integration with other tools
 
 ## Troubleshooting
