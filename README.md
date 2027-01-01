@@ -137,6 +137,7 @@ Each folder has its own README with install steps, environment variables, and co
 | [o3-pro-extractor](o3-pro-extractor/) | Scrape a page to Markdown, then extract structured JSON with OpenAI | TypeScript |
 | [meta-scraper](meta-scraper/) | Extract and analyze title, description, Open Graph, and Twitter Card tags | TypeScript |
 | [site-graph](site-graph/) | Crawl a domain and print a site map, orphan pages, and heaviest pages | TypeScript |
+| [crawl-migration](crawl-migration/) | Compare two completed crawls to find pages that may have moved | TypeScript |
 | [resource-summary](resource-summary/) | Summarize the resources a page loads | TypeScript |
 | [tweet-fetcher](tweet-fetcher/) | Extract recent tweets and followers for a handle using a persistent browser profile | Python |
 
