@@ -1,0 +1,8 @@
+{
+  "name": "crawl-migration",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hyperbrowser/sdk": "1.8.0"
+  }
+}

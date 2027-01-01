@@ -1,0 +1,10 @@
+{
+  "removed": [
+    { "path": "/manual/returns", "markdown": "Mail the unopened box within thirty days to claim a refund." },
+    { "path": "/manual/sizing", "markdown": "Measure both feet before selecting a size on the chart." }
+  ],
+  "added": [
+    { "path": "/help/refunds", "markdown": "Mail the unopened box within sixty days to claim a refund." },
+    { "path": "/help/contact", "markdown": "Send photos of damaged parcels by email for support." }
+  ]
+}
